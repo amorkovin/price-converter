@@ -4,6 +4,8 @@ A Chrome extension (Manifest V3) that converts prices right on a web page. Selec
 
 Exchange rates come from the official API of the National Bank of Ukraine (NBU).
 
+![A price in Polish złoty on an online store converted to UAH and USD](docs/screenshot.webp)
+
 ## Features
 
 - Detects the currency by symbol (`$`, `€`, `£`, `¥`, `₴`, `₹`, `₣`, `zł`, `Kč`), by code (`USD`, `EUR`, `PLN`…) or by the word «грн».
