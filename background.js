@@ -33,7 +33,7 @@ const CURRENCY_SYMBOLS = {
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: "convert-price",
-    title: "Конвертировать цену",
+    title: "Convert price",
     contexts: ["selection"],
   });
 });
@@ -52,7 +52,7 @@ async function handleConversion(text, tabId) {
     sendToContent(tabId, {
       type: "show-tooltip",
       error: true,
-      message: "Не удалось распознать число в выделенном тексте",
+      message: "Couldn't find a number in the selected text",
     });
     return;
   }
@@ -78,7 +78,7 @@ async function convertAndSend(tabId, amount, sourceCurrency) {
     sendToContent(tabId, {
       type: "show-tooltip",
       error: true,
-      message: "Не удалось получить курсы НБУ. Проверьте соединение.",
+      message: "Couldn't load NBU exchange rates. Check your connection.",
     });
     return;
   }
@@ -88,7 +88,7 @@ async function convertAndSend(tabId, amount, sourceCurrency) {
     sendToContent(tabId, {
       type: "show-tooltip",
       error: true,
-      message: `Валюта ${sourceCurrency} не поддерживается НБУ`,
+      message: `Currency ${sourceCurrency} is not supported by the NBU`,
     });
     return;
   }
@@ -100,7 +100,7 @@ async function convertAndSend(tabId, amount, sourceCurrency) {
     sendToContent(tabId, {
       type: "show-tooltip",
       error: true,
-      message: "Цена уже в нужной валюте",
+      message: "The price is already in the target currency",
     });
     return;
   }

@@ -153,16 +153,16 @@
   }
 
   function formatNumber(n) {
-    return n.toLocaleString("uk-UA", {
+    return n.toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
   }
 
   function formatRate(n) {
-    if (n >= 100) return n.toLocaleString("uk-UA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    if (n >= 1) return n.toLocaleString("uk-UA", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
-    return n.toLocaleString("uk-UA", { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+    if (n >= 100) return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n >= 1) return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    return n.toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 6 });
   }
 
   function showConversionTooltip(data) {
@@ -227,7 +227,7 @@
 
       const label = document.createElement("div");
       label.className = "currency-picker-label";
-      label.textContent = "Выберите исходную валюту:";
+      label.textContent = "Select the source currency:";
       container.appendChild(label);
 
       const picker = document.createElement("div");

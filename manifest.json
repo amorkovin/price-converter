@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Price Converter",
   "version": "1.0.0",
-  "description": "Конвертация цен на веб-страницах через контекстное меню",
+  "description": "Convert prices on web pages via the context menu",
   "permissions": ["contextMenus", "storage", "activeTab"],
   "host_permissions": ["https://bank.gov.ua/*"],
   "background": {

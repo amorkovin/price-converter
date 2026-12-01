@@ -1,42 +1,42 @@
 # Price Converter
 
-Расширение для Chrome (Manifest V3), которое конвертирует цены прямо на веб-странице. Выделите цену, нажмите правой кнопкой «Конвертировать цену», и рядом с выделением появится подсказка с суммой в выбранных валютах.
+A Chrome extension (Manifest V3) that converts prices right on a web page. Select a price, right-click and choose **Convert price**, and a tooltip next to the selection shows the amount in your chosen currencies.
 
-Курсы берутся из официального API Национального банка Украины (НБУ).
+Exchange rates come from the official API of the National Bank of Ukraine (NBU).
 
-## Возможности
+## Features
 
-- Распознаёт валюту по символу (`$`, `€`, `£`, `¥`, `₴`, `₹`, `₣`, `zł`, `Kč`), по коду (`USD`, `EUR`, `PLN`…) или по слову «грн».
-- Понимает разные форматы чисел: `1,200.50`, `1.200,50`, `1 200,50`, `1'250.40`, а также точку или запятую в конце (`1 999 грн.`).
-- Если валюта не указана, предлагает выбрать её вручную.
-- Показывает итоговую сумму и кросс-курс для каждой целевой валюты.
-- Целевые валюты настраиваются на странице настроек (по умолчанию UAH и USD).
-- Кэширует курсы на 1 час.
+- Detects the currency by symbol (`$`, `€`, `£`, `¥`, `₴`, `₹`, `₣`, `zł`, `Kč`), by code (`USD`, `EUR`, `PLN`…) or by the word «грн».
+- Understands different number formats: `1,200.50`, `1.200,50`, `1 200,50`, `1'250.40`, and ignores a trailing dot or comma (`1 999 грн.`).
+- If no currency is given, lets you pick it manually.
+- Shows the converted amount and the cross rate for each target currency.
+- Target currencies are set on the options page (UAH and USD by default).
+- Caches exchange rates for 1 hour.
 
-Поддерживаемые валюты: UAH, USD, EUR, GBP, PLN, CZK, CHF, JPY (и INR как исходная).
+Supported currencies: UAH, USD, EUR, GBP, PLN, CZK, CHF, JPY (plus INR as a source currency).
 
-## Установка
+## Installation
 
-1. Откройте `chrome://extensions`.
-2. Включите «Режим разработчика» (Developer mode).
-3. Нажмите «Загрузить распакованное расширение» (Load unpacked) и выберите папку проекта.
-4. Обновите уже открытые вкладки: скрипт расширения подключается только к страницам, загруженным после установки.
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select the project folder.
+4. Reload any tabs that were already open: the extension's content script is only injected into pages loaded after installation.
 
-Настройки открываются через «Параметры расширения» на странице `chrome://extensions`.
+To open the settings, click **Details → Extension options** on the extension's card in `chrome://extensions`.
 
-## Как это устроено
+## How it works
 
-| Файл | Назначение |
+| File | Purpose |
 |---|---|
-| `manifest.json` | Описание расширения, разрешения (`contextMenus`, `storage`, `activeTab`, доступ к `bank.gov.ua`) |
-| `background.js` | Service worker: пункт контекстного меню, разбор цены, загрузка и кэширование курсов, пересчёт |
-| `content.js` | Скрипт на странице: всплывающая подсказка (в Shadow DOM) и выбор валюты вручную |
-| `options.html`, `options.js` | Страница настроек целевых валют (хранятся в `chrome.storage.sync`) |
+| `manifest.json` | Extension manifest and permissions (`contextMenus`, `storage`, `activeTab`, access to `bank.gov.ua`) |
+| `background.js` | Service worker: context menu item, price parsing, fetching and caching rates, conversion |
+| `content.js` | Page script: the tooltip (rendered in a Shadow DOM) and the manual currency picker |
+| `options.html`, `options.js` | Options page for target currencies (stored in `chrome.storage.sync`) |
 
-Пересчёт идёт через гривну: НБУ публикует курс каждой валюты к UAH, поэтому `сумма × курс источника / курс цели`.
+Conversion goes through the hryvnia: the NBU publishes each currency's rate against UAH, so the result is `amount × source rate / target rate`.
 
-Источник курсов: `https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json`.
+Rates source: `https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json`.
 
-## Разработка
+## Development
 
-Сборка и зависимости не нужны: это обычный JavaScript. После изменений нажмите «Обновить» на карточке расширения в `chrome://extensions` и перезагрузите вкладку.
+No build step or dependencies: it's plain JavaScript. After making changes, click the reload button on the extension's card in `chrome://extensions` and reload the tab.
