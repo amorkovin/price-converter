@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Price Converter",
+  "version": "1.0.0",
+  "description": "Конвертация цен на веб-страницах через контекстное меню",
+  "permissions": ["contextMenus", "storage", "activeTab"],
+  "host_permissions": ["https://bank.gov.ua/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
